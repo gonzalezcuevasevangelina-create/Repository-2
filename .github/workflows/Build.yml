@@ -7,6 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Descomprimir el mod
+        run: |
+          unzip -o gd10-mod.zip
+          cp -r gd10/src gd10/mod.json gd10/CMakeLists.txt .
       - uses: geode-sdk/build-geode-mod@main
         id: build
         with:
